@@ -1,0 +1,38 @@
+<%- include('layout', { body: `
+  <h1>Supplier Dashboard</h1>
+  <p>Welcome, ${supplier.name} (${supplier.shopName})</p>
+
+  <h2>Add Product</h2>
+  <form method="POST" action="/supplier/product" class="form">
+    <input type="text" name="name" placeholder="Product Name" required />
+    <input type="number" name="price" placeholder="Price" required />
+    <input type="number" name="quantityAvailable" placeholder="Quantity" required />
+    <button type="submit" class="btn green">Add</button>
+  </form>
+
+  <h2>Your Products</h2>
+  <ul class="list">
+    ${products.map(p => `
+      <li><b>${p.name}</b> | ₹${p.price} | Qty: ${p.quantityAvailable}</li>
+    `).join('')}
+  </ul>
+
+  <h2>Orders Received</h2>
+  <ul class="list">
+    ${orders.map(o => `
+      <li>
+        <b>${o.product.name}</b> | Qty: ${o.quantity} | Total: ₹${o.totalAmount} |
+        Vendor: ${o.vendor.name} | Status: <span class="badge">${o.status}</span>
+        <form method="POST" action="/supplier/orders/${o._id}/status" class="form-inline mt-1">
+          <select name="status" required>
+            <option value="accepted">Accept</option>
+            <option value="rejected">Reject</option>
+            <option value="shipped">Shipped</option>
+            <option value="delivered">Delivered</option>
+          </select>
+          <button type="submit" class="btn small">Update</button>
+        </form>
+      </li>
+    `).join('')}
+  </ul>
+`}) %>

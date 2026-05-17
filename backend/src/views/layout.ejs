@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Vendor-Supplier Platform</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topnav">
+    <a href="/">Home</a>
+    <% if (user) { %>
+      <% if (user.role === 'vendor') { %>
+        <a href="/vendor/dashboard">Vendor Dashboard</a>
+      <% } else { %>
+        <a href="/supplier/dashboard">Supplier Dashboard</a>
+      <% } %>
+      <a href="/logout">Logout</a>
+    <% } else { %>
+      <a href="/login?role=vendor">Vendor Login</a>
+      <a href="/login?role=supplier">Supplier Login</a>
+    <% } %>
+  </header>
+
+  <div class="container">
+    <% if (success_msg) { %>
+      <div class="alert success"><%= success_msg %></div>
+    <% } %>
+    <% if (error_msg) { %>
+      <div class="alert error"><%= error_msg %></div>
+    <% } %>
+    <%- body %>
+  </div>
+</body>
+</html>

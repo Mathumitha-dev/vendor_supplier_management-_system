@@ -1,0 +1,20 @@
+<%- include('layout', { body: `
+  <h1>Vendor Dashboard</h1>
+  <p>Welcome, ${vendor.name} (${vendor.shopName})</p>
+
+  <form method="GET" action="/vendor/search" class="form-inline">
+    <input type="text" name="q" placeholder="Search products" />
+    <button type="submit" class="btn">Search</button>
+  </form>
+
+  <h2>Your Orders</h2>
+  <ul class="list">
+    ${orders.map(o => `
+      <li>
+        <b>${o.product.name}</b> | Qty: ${o.quantity} | Total: ₹${o.totalAmount} |
+        Supplier: ${o.supplier.shopName} |
+        Status: <span class="badge">${o.status}</span>
+      </li>
+    `).join('')}
+  </ul>
+`}) %>

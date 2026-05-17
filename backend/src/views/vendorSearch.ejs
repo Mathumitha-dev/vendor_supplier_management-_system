@@ -1,0 +1,17 @@
+<%- include('layout', { body: `
+  <h2>Search Results for "${q}"</h2>
+  <ul class="list">
+    ${products.map(p => `
+      <li>
+        <b>${p.name}</b> | ₹${p.price} | Available: ${p.quantityAvailable} |
+        Supplier: ${p.supplier.name}
+        <form method="POST" action="/vendor/order" class="form-inline mt-1">
+          <input type="hidden" name="productId" value="${p._id}" />
+          <input type="number" name="quantity" placeholder="Qty" min="1" max="${p.quantityAvailable}" required />
+          <input type="text" name="shippingAddress" placeholder="Shipping Address" required />
+          <button type="submit" class="btn small">Order</button>
+        </form>
+      </li>
+    `).join('')}
+  </ul>
+`}) %>

@@ -1,0 +1,12 @@
+<%- include('layout', { body: `
+  <h2>Your Orders</h2>
+  <ul class="list">
+    ${orders.map(o => `
+      <li>
+        <b>${o.product.name}</b> | Qty: ${o.quantity} | Total: ₹${o.totalAmount} |
+        Supplier: ${o.supplier.shopName} |
+        Status: <span class="badge">${o.status}</span>
+      </li>
+    `).join('')}
+  </ul>
+`}) %>
